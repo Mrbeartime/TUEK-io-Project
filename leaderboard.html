@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <meta content="TUEK.IO — A little timing. A taller tower." name="description"/>
+  <title>
+   Leaderboard | TUEK.IO
+  </title>
+  <link href="assets/nav-game.svg" rel="icon" type="image/svg+xml"/>
+  <link href="style.css" rel="stylesheet"/>
+  <script defer="" src="demo-data.js">
+  </script>
+  <script defer="" src="script.js">
+  </script>
+ </head>
+ <body class="page-leaderboard">
+  <a class="skip-link" href="#main">
+   Skip to content
+  </a>
+  <header class="site-header">
+   <a class="brand" href="index.html">
+    TUEK.IO
+   </a>
+   <button aria-controls="site-nav" aria-expanded="false" class="menu-toggle" type="button">
+    Menu
+    <span aria-hidden="true">
+     ☰
+    </span>
+   </button>
+   <nav aria-label="Main navigation" id="site-nav">
+    <div class="primary-nav">
+     <a class="pill game-link" href="index.html">
+      Game
+     </a>
+     <a aria-current="page" class="pill leaderboard-link" href="leaderboard.html">
+      Leaderboard
+     </a>
+    </div>
+    <span class="tagline">
+     BUILD. DROP. REPEAT.
+    </span>
+    <div class="account-nav">
+     <a class="pill" href="sign-up.html">
+      Sign up
+     </a>
+     <a class="pill" href="sign-in.html">
+      Sign in
+     </a>
+     <a aria-label="My profile" class="profile-link" href="profile.html">
+      <img alt="" class="avatar" src="assets/nav-profile.svg"/>
+     </a>
+    </div>
+   </nav>
+  </header>
+  <main class="leaderboard-main content" id="main">
+   <div class="leaderboard-heading">
+    <h1>
+     Leaderboard
+    </h1>
+    <div aria-label="Ranking period" class="period-tabs" role="group">
+     <button aria-pressed="true" class="pill" data-period="all">
+      All time
+     </button>
+     <button aria-pressed="false" class="pill" data-period="week">
+      This week
+     </button>
+    </div>
+   </div>
+   <section aria-label="Player rankings and discussion" class="rankings">
+    <div aria-hidden="true" class="ranking-columns">
+     <span>
+      RANK
+     </span>
+     <span>
+      BUILDER
+     </span>
+     <span>
+      BEST SCORE
+     </span>
+     <span>
+      CHEER THEM ON
+     </span>
+    </div>
+    <div id="ranking-list">
+    </div>
+   </section>
+   <aside class="ranking-cta">
+    <div>
+     <p class="eyebrow">
+      YOUR NEXT HIGH SCORE STARTS HERE
+     </p>
+     <p>
+      Sign in to save your score and join the leaderboard.
+     </p>
+    </div>
+    <a class="pill orange" href="sign-in.html">
+     Sign in  →
+    </a>
+   </aside>
+   <p class="sr-only" id="ranking-status" role="status">
+   </p>
+  </main>
+  <footer class="site-footer">
+   TUEK.IO  /  A little timing. A taller tower.
+  </footer>
+ </body>
+</html>

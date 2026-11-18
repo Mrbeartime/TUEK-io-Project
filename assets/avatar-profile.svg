@@ -1,0 +1,12 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Player avatar" clip-path="url(#clip0_0_4)">
+<path id="Vector" d="M40 80C62.0914 80 80 62.0914 80 40C80 17.9086 62.0914 0 40 0C17.9086 0 0 17.9086 0 40C0 62.0914 17.9086 80 40 80Z" fill="#272727"/>
+<path id="Vector_2" d="M40 40C46.0751 40 51 35.0751 51 29C51 22.9249 46.0751 18 40 18C33.9249 18 29 22.9249 29 29C29 35.0751 33.9249 40 40 40Z" fill="#EDEDED"/>
+<path id="Vector_3" d="M18 69C18 63.1652 20.3179 57.5694 24.4437 53.4436C28.5695 49.3178 34.1652 47 40 47C45.8348 47 51.4305 49.3178 55.5564 53.4436C59.6822 57.5694 62 63.1652 62 69" fill="#EDEDED"/>
+</g>
+<defs>
+<clipPath id="clip0_0_4">
+<rect width="80" height="80" fill="white"/>
+</clipPath>
+</defs>
+</svg>

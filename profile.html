@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <meta content="TUEK.IO — A little timing. A taller tower." name="description"/>
+  <title>
+   My profile | TUEK.IO
+  </title>
+  <link href="assets/nav-game.svg" rel="icon" type="image/svg+xml"/>
+  <link href="style.css" rel="stylesheet"/>
+  <script defer="" src="demo-data.js">
+  </script>
+  <script defer="" src="script.js">
+  </script>
+ </head>
+ <body class="page-profile">
+  <a class="skip-link" href="#main">
+   Skip to content
+  </a>
+  <header class="site-header">
+   <a class="brand" href="index.html">
+    TUEK.IO
+   </a>
+   <button aria-controls="site-nav" aria-expanded="false" class="menu-toggle" type="button">
+    Menu
+    <span aria-hidden="true">
+     ☰
+    </span>
+   </button>
+   <nav aria-label="Main navigation" id="site-nav">
+    <div class="primary-nav">
+     <a class="pill game-link" href="index.html">
+      Game
+     </a>
+     <a class="pill leaderboard-link" href="leaderboard.html">
+      Leaderboard
+     </a>
+    </div>
+    <span class="tagline">
+     BUILD. DROP. REPEAT.
+    </span>
+    <div class="account-nav">
+     <span class="online">
+      ●  Online
+     </span>
+     <a class="account-name" href="profile.html">
+      <span data-profile-name="">
+       user1
+      </span>
+      ⌄
+     </a>
+     <a aria-current="page" aria-label="My profile" class="profile-link" href="profile.html">
+      <img alt="" class="avatar" src="assets/nav-profile.svg"/>
+     </a>
+    </div>
+   </nav>
+  </header>
+  <main class="profile-main" id="main">
+   <div class="profile-heading">
+    <p class="eyebrow">
+     YOUR PERSONAL SKYLINE
+    </p>
+    <h1>
+     My profile
+    </h1>
+   </div>
+   <section aria-label="Player identity" class="identity-card">
+    <img alt="" class="avatar profile-avatar" src="assets/avatar-profile.svg"/>
+    <div class="identity-copy">
+     <h2 data-profile-name="">
+      user1
+     </h2>
+     <p>
+      Building since November 2026
+     </p>
+    </div>
+    <span class="builder-badge">
+     #1  Top builder
+    </span>
+    <button class="pill edit-profile" id="open-profile">
+     Edit profile
+    </button>
+   </section>
+   <section aria-label="Player statistics" class="statistics">
+    <article>
+     <h2>
+      BEST SCORE
+     </h2>
+     <strong>
+      019
+     </strong>
+     <p>
+      Your tallest tower
+     </p>
+    </article>
+    <article>
+     <h2>
+      GAMES PLAYED
+     </h2>
+     <strong>
+      24
+     </strong>
+     <p>
+      And counting
+     </p>
+    </article>
+    <article>
+     <h2>
+      TOTAL FLOORS
+     </h2>
+     <strong>
+      264
+     </strong>
+     <p>
+      One block at a time
+     </p>
+    </article>
+   </section>
+   <p class="profile-status" role="status">
+   </p>
+  </main>
+  <dialog aria-labelledby="edit-title" id="profile-dialog">
+   <button aria-label="Close edit profile" class="dialog-close" type="button">
+    ×
+   </button>
+   <form id="profile-form">
+    <div class="edit-identity">
+     <img alt="" class="avatar edit-avatar" src="assets/avatar-edit.svg"/>
+     <div>
+      <h2 data-profile-name="" id="edit-title">
+       user1
+      </h2>
+      <label class="upload-label" for="avatar-upload">
+       UPLOAD
+      </label>
+      <input accept="image/png,image/jpeg,image/webp" class="sr-only" id="avatar-upload" type="file"/>
+     </div>
+    </div>
+    <label class="nickname-label" for="nickname">
+     Nickname
+    </label>
+    <input id="nickname" maxlength="40" name="nickname" placeholder="Enter new name" required=""/>
+    <p class="upload-status" role="status">
+    </p>
+    <button class="save-profile" type="submit">
+     SAVE
+    </button>
+   </form>
+  </dialog>
+  <footer class="site-footer">
+   TUEK.IO  /  A little timing. A taller tower.
+  </footer>
+ </body>
+</html>

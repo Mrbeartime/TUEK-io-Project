@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <meta content="TUEK.IO — A little timing. A taller tower." name="description"/>
+  <title>
+   Sign in | TUEK.IO
+  </title>
+  <link href="assets/nav-game.svg" rel="icon" type="image/svg+xml"/>
+  <link href="style.css" rel="stylesheet"/>
+  <script defer="" src="demo-data.js">
+  </script>
+  <script defer="" src="script.js">
+  </script>
+ </head>
+ <body class="page-signin">
+  <a class="skip-link" href="#main">
+   Skip to content
+  </a>
+  <header class="site-header">
+   <a class="brand" href="index.html">
+    TUEK.IO
+   </a>
+   <button aria-controls="site-nav" aria-expanded="false" class="menu-toggle" type="button">
+    Menu
+    <span aria-hidden="true">
+     ☰
+    </span>
+   </button>
+   <nav aria-label="Main navigation" id="site-nav">
+    <div class="primary-nav">
+     <a class="pill game-link" href="index.html">
+      Game
+     </a>
+     <a class="pill leaderboard-link" href="leaderboard.html">
+      Leaderboard
+     </a>
+    </div>
+    <span class="tagline">
+     BUILD. DROP. REPEAT.
+    </span>
+    <div class="account-nav">
+     <a class="pill" href="sign-up.html">
+      Sign up
+     </a>
+     <a aria-current="page" class="pill" href="sign-in.html">
+      Sign in
+     </a>
+     <a aria-label="My profile" class="profile-link" href="profile.html">
+      <img alt="" class="avatar" src="assets/nav-profile.svg"/>
+     </a>
+    </div>
+   </nav>
+  </header>
+  <main class="auth-main" id="main">
+   <section class="auth-card">
+    <div class="auth-content">
+     <h1>
+      SIGN IN
+     </h1>
+     <p class="auth-description">
+      Sign in to save your scores and keep building.
+     </p>
+     <form data-mode="signin" id="auth-form">
+      <div class="field">
+       <label for="identity">
+        Username or email
+       </label>
+       <div class="input-wrap">
+        <input autocomplete="username" id="identity" name="identity" placeholder="Enter your username or email" required="" type="text"/>
+       </div>
+      </div>
+      <div class="field">
+       <label for="password">
+        Password
+       </label>
+       <div class="input-wrap">
+        <input autocomplete="current-password" id="password" name="password" placeholder="Enter your password" required="" type="password"/>
+        <button aria-controls="password" aria-label="Show password" aria-pressed="false" class="password-toggle" type="button">
+         ◉
+        </button>
+       </div>
+      </div>
+      <label class="checkbox-label">
+       <input name="remember" type="checkbox"/>
+       <span>
+        Remember me
+       </span>
+      </label>
+      <button class="pill orange auth-submit">
+       Sign in  →
+      </button>
+      <p class="form-status" hidden="" role="status">
+      </p>
+     </form>
+     <p class="auth-switch">
+      New to TUEK.IO?
+      <a href="sign-up.html">
+       Create an account
+      </a>
+     </p>
+     <p class="guest-link">
+      Just here to play?
+      <a href="index.html">
+       Continue as a guest →
+      </a>
+     </p>
+    </div>
+   </section>
+  </main>
+  <footer class="site-footer">
+   TUEK.IO  /  A little timing. A taller tower.
+  </footer>
+ </body>
+</html>

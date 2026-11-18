@@ -1,11 +1,152 @@
-<html>
-<head>
-<title>GAME WEB</title>
-</head>
-<body>
-
-<h1>This is a Heading</h1>
-<p>This is a paragraph.</p>
-
-</body>
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <meta content="TUEK.IO — A little timing. A taller tower." name="description"/>
+  <title>
+   Game | TUEK.IO
+  </title>
+  <link href="assets/nav-game.svg" rel="icon" type="image/svg+xml"/>
+  <link href="style.css" rel="stylesheet"/>
+  <script defer="" src="demo-data.js">
+  </script>
+  <script defer="" src="script.js">
+  </script>
+ </head>
+ <body class="page-game">
+  <a class="skip-link" href="#main">
+   Skip to content
+  </a>
+  <header class="site-header">
+   <a class="brand" href="index.html">
+    TUEK.IO
+   </a>
+   <button aria-controls="site-nav" aria-expanded="false" class="menu-toggle" type="button">
+    Menu
+    <span aria-hidden="true">
+     ☰
+    </span>
+   </button>
+   <nav aria-label="Main navigation" id="site-nav">
+    <div class="primary-nav">
+     <a aria-current="page" class="pill game-link" href="index.html">
+      Game
+     </a>
+     <a class="pill leaderboard-link" href="leaderboard.html">
+      Leaderboard
+     </a>
+    </div>
+    <span class="tagline">
+     BUILD. DROP. REPEAT.
+    </span>
+    <div class="account-nav">
+     <a class="pill" href="sign-up.html">
+      Sign up
+     </a>
+     <a class="pill" href="sign-in.html">
+      Sign in
+     </a>
+     <a aria-label="My profile" class="profile-link" href="profile.html">
+      <img alt="" class="avatar" src="assets/nav-game.svg"/>
+     </a>
+    </div>
+   </nav>
+  </header>
+  <main class="game-main content" id="main">
+   <div class="game-heading">
+    <div>
+     <p class="eyebrow">
+      THE SKY IS THE LIMIT
+     </p>
+     <h1>
+      One more floor.
+     </h1>
+    </div>
+    <p class="online">
+     ●  24 builders online
+    </p>
+   </div>
+   <section aria-label="Tower stacking game visual preview" class="game-card">
+    <div class="play-area">
+     <span class="game-logo">
+      TUEK.IO
+     </span>
+     <div class="scoreboard">
+      <span>
+       SCORE
+      </span>
+      <strong>
+       003
+      </strong>
+      <p>
+       High score: 019
+      </p>
+     </div>
+     <div aria-hidden="true" class="scenery">
+      <div class="crane-cable">
+      </div>
+      <div class="crane-grip">
+      </div>
+      <div class="crane-left">
+      </div>
+      <div class="crane-right">
+      </div>
+      <div class="suspended-block">
+      </div>
+      <div class="floor floor-green">
+      </div>
+      <div class="floor floor-yellow">
+      </div>
+      <div class="floor floor-orange">
+      </div>
+     </div>
+     <span class="drop-hint">
+      Click anywhere to drop
+     </span>
+     <span class="floor-count">
+      03 FLOORS
+     </span>
+    </div>
+    <div class="game-toolbar">
+     <strong>
+      TIME YOUR DROP
+     </strong>
+     <span>
+      Click / Tap / Space
+     </span>
+     <button aria-pressed="false" id="pause-preview" type="button">
+      Ⅱ   Pause
+     </button>
+    </div>
+   </section>
+   <section aria-labelledby="chat-title" class="chat-card">
+    <div class="chat-heading">
+     <h2 id="chat-title">
+      Live chat
+     </h2>
+     <span class="online">
+      ●  24 online
+     </span>
+    </div>
+    <div aria-label="Chat messages" aria-live="polite" class="chat-messages" id="chat-messages" role="log">
+    </div>
+    <form class="chat-composer" id="chat-form">
+     <img alt="" class="avatar" src="assets/avatar-chat.svg"/>
+     <label class="sr-only" for="chat-message">
+      Message to the builders
+     </label>
+     <input autocomplete="off" id="chat-message" maxlength="500" name="message" placeholder="Say something to the builders…" required=""/>
+     <button aria-label="Send message" class="send-button">
+      →
+     </button>
+    </form>
+   </section>
+   <p class="sr-only" id="game-status" role="status">
+   </p>
+  </main>
+  <footer class="site-footer">
+   TUEK.IO  /  A little timing. A taller tower.
+  </footer>
+ </body>
 </html>

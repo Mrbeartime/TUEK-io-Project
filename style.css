@@ -1825,3 +1825,34 @@ button:disabled {
 #game-result a {
   text-decoration: underline;
 }
+
+.account-nav .profile-link .avatar,
+.chat-composer > .avatar,
+.chat-messages .avatar {
+  width: 36px;
+  height: 36px;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.builder > .avatar,
+.reply-thread .avatar {
+  width: 44px;
+  height: 44px;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.profile-avatar {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.edit-avatar {
+  width: 141px;
+  height: 141px;
+  object-fit: cover;
+  border-radius: 50%;
+}

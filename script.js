@@ -1,5 +1,8 @@
 'use strict';
-const profile = { name: 'user1', avatarUrl: null };
+let profileUser = null;
+let pendingAvatarFile = null;
+let pendingAvatarUrl = null;
+window.TuekAccount.then(user => { profileUser = user; });
 const menuToggle = document.querySelector('.menu-toggle');
 const navigation = document.querySelector('#site-nav');
 function closeMenu() {
@@ -34,26 +37,62 @@ if (authForm) {
   }
   authForm.addEventListener('submit', handleAuthSubmit);
 }
-function handleAuthSubmit(event) {
+async function handleAuthSubmit(event) {
   event.preventDefault();
-  const status = event.currentTarget.querySelector('.form-status');
+  const form = event.currentTarget;
+  const status = form.querySelector('.form-status');
+  const submit = form.querySelector('[type="submit"]');
   status.hidden = false;
-  status.textContent = event.currentTarget.dataset.mode === 'signup'
-    ? 'Demo only: your form is valid. No account has been created or information sent.'
-    : 'Demo only: your form is valid. No sign-in request has been sent.';
-  event.currentTarget.querySelectorAll('input[type="password"], input[autocomplete="new-password"], input[autocomplete="current-password"]').forEach(input => { input.value = ''; });
+  status.textContent = 'Please wait…';
+  submit.disabled = true;
+  try {
+    let result;
+    if (form.dataset.mode === 'signup') {
+      result = await window.TuekAPI('/api/auth/register', {
+        method: 'POST',
+        body: {
+          nickname: form.elements.username.value.trim(),
+          email: form.elements.email.value.trim(),
+          password: form.elements.password.value
+        }
+      });
+    } else {
+      result = await window.TuekAPI('/api/auth/login', {
+        method: 'POST',
+        body: {
+          identity: form.elements.identity.value.trim(),
+          password: form.elements.password.value,
+          remember: form.elements.remember.checked
+        }
+      });
+    }
+    window.TuekAccount = Promise.resolve(result.user);
+    window.TuekUpdateAccount(result.user);
+    const requested = new URLSearchParams(location.search).get('next');
+    const destination = ['index.html', 'profile.html', 'leaderboard.html'].includes(requested)
+      ? requested
+      : (form.dataset.mode === 'signup' ? 'profile.html' : 'index.html');
+    location.href = destination;
+  } catch (error) {
+    status.textContent = error.message;
+    form.querySelectorAll('input[type="password"]').forEach(input => { input.value = ''; });
+    if (form.elements.password) form.elements.password.focus();
+  } finally {
+    submit.disabled = false;
+  }
 }
 
 const profileDialog = document.querySelector('#profile-dialog');
-let pendingAvatarUrl = null;
 if (profileDialog) {
   const nickname = document.querySelector('#nickname');
   const fileInput = document.querySelector('#avatar-upload');
   const preview = profileDialog.querySelector('.edit-avatar');
   document.querySelector('#open-profile').addEventListener('click', () => {
-    nickname.value = profile.name; nickname.setCustomValidity(''); fileInput.value = '';
-    preview.src = profile.avatarUrl || 'assets/avatar-edit.svg';
-    preview.classList.toggle('custom-avatar', !!profile.avatarUrl);
+    if (!profileUser) return;
+    nickname.value = profileUser.name; nickname.setCustomValidity(''); fileInput.value = '';
+    pendingAvatarFile = null;
+    preview.src = profileUser.avatarUrl || 'assets/avatar-edit.svg';
+    preview.classList.toggle('custom-avatar', !!profileUser.avatarUrl);
     document.querySelector('.upload-status').textContent = '';
     profileDialog.showModal(); nickname.focus();
   });
@@ -76,7 +115,7 @@ if (profileDialog) {
   });
   profileDialog.addEventListener('close', () => {
     if (pendingAvatarUrl) URL.revokeObjectURL(pendingAvatarUrl);
-    pendingAvatarUrl = null; document.querySelector('#open-profile').focus();
+    pendingAvatarUrl = null; pendingAvatarFile = null; document.querySelector('#open-profile').focus();
   });
   nickname.addEventListener('input', () => nickname.setCustomValidity(''));
   fileInput.addEventListener('change', handleAvatarPreview);
@@ -86,29 +125,59 @@ function handleAvatarPreview(event) {
   const file = event.target.files[0]; if (!file) return;
   const status = document.querySelector('.upload-status');
   if (!['image/png', 'image/jpeg', 'image/webp'].includes(file.type) || file.size > 5 * 1024 * 1024) {
+    if (pendingAvatarUrl) URL.revokeObjectURL(pendingAvatarUrl);
+    pendingAvatarUrl = null;
+    pendingAvatarFile = null;
+    const preview = profileDialog.querySelector('.edit-avatar');
+    preview.src = profileUser?.avatarUrl || 'assets/avatar-edit.svg';
+    preview.classList.toggle('custom-avatar', !!profileUser?.avatarUrl);
     status.textContent = 'Choose a PNG, JPG, or WebP image smaller than 5 MB.'; event.target.value = ''; return;
   }
   if (pendingAvatarUrl) URL.revokeObjectURL(pendingAvatarUrl);
   pendingAvatarUrl = URL.createObjectURL(file);
+  pendingAvatarFile = file;
   const preview = profileDialog.querySelector('.edit-avatar');
   preview.onerror = () => {
     URL.revokeObjectURL(pendingAvatarUrl); pendingAvatarUrl = null;
-    preview.src = profile.avatarUrl || 'assets/avatar-edit.svg';
-    preview.classList.toggle('custom-avatar', !!profile.avatarUrl);
+    pendingAvatarFile = null;
+    preview.src = profileUser?.avatarUrl || 'assets/avatar-edit.svg';
+    preview.classList.toggle('custom-avatar', !!profileUser?.avatarUrl);
     status.textContent = 'This image could not be opened. Choose another image.';
   };
   preview.src = pendingAvatarUrl; preview.classList.add('custom-avatar');
-  status.textContent = 'Preview only. Save to apply it to this demo.';
+  status.textContent = 'Image ready to upload when you save.';
 }
-function handleProfileSubmit(event) {
-  event.preventDefault(); const nickname = document.querySelector('#nickname'); const name = nickname.value.trim();
-  if (!name) { nickname.setCustomValidity('Enter a nickname.'); nickname.reportValidity(); return; }
-  profile.name = name;
-  if (pendingAvatarUrl) {
-    if (profile.avatarUrl) URL.revokeObjectURL(profile.avatarUrl);
-    profile.avatarUrl = pendingAvatarUrl; pendingAvatarUrl = null;
-    const avatar = document.querySelector('.profile-avatar'); avatar.src = profile.avatarUrl; avatar.classList.add('custom-avatar');
+async function handleProfileSubmit(event) {
+  event.preventDefault();
+  const nickname = document.querySelector('#nickname');
+  const status = document.querySelector('.upload-status');
+  const submit = event.currentTarget.querySelector('[type="submit"]');
+  submit.disabled = true;
+  status.textContent = 'Saving profile…';
+  try {
+    const result = await window.TuekAPI('/api/auth/profile', {
+      method: 'PATCH',
+      body: { nickname: nickname.value.trim() }
+    });
+    profileUser = result.user;
+    window.TuekAccount = Promise.resolve(profileUser);
+    window.TuekUpdateAccount(profileUser);
+    if (pendingAvatarFile) {
+      await window.TuekAPI('/api/auth/avatar', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/octet-stream' },
+        body: pendingAvatarFile
+      });
+      profileUser.avatarUrl += '?v=' + Date.now();
+      window.TuekAccount = Promise.resolve(profileUser);
+      window.TuekUpdateAccount(profileUser);
+    }
+    document.querySelector('.profile-status').textContent = 'Profile updated.';
+    status.textContent = '';
+    profileDialog.close();
+  } catch (error) {
+    status.textContent = error.message;
+  } finally {
+    submit.disabled = false;
   }
-  document.querySelectorAll('[data-profile-name]').forEach(element => { element.textContent = profile.name; });
-  profileDialog.close(); document.querySelector('.profile-status').textContent = 'Profile updated for this demo. Changes reset when you reload.';
 }

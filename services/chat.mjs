@@ -30,8 +30,9 @@ export function connectChat(io, db) {
           result = { insertId: rows[0].id };
         }
         const [rows] = await db.execute('SELECT id, user_id AS userId, name, text, created FROM chat_messages WHERE id = ?', [result.insertId]);
-        if (inserted) io.emit('chat:message', rows[0]);
-        acknowledge({ message: rows[0] });
+        const saved = { ...rows[0], avatarUrl: user.avatarUrl || '/api/auth/avatar/' + encodeURIComponent(user.id) };
+        if (inserted) io.emit('chat:message', saved);
+        acknowledge({ message: saved });
       } catch (error) {
         acknowledge(errorResponse(error));
       }

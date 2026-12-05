@@ -4,7 +4,13 @@ function account(user) {
   if (!user || !['string', 'number'].includes(typeof user.id) || !String(user.id).trim() || String(user.id).length > 191 || typeof user.name !== 'string' || !user.name.trim() || user.name.length > 191) {
     fail(503, 'The account service returned an invalid user.');
   }
-  return { id: String(user.id), name: user.name.trim() };
+  const result = { id: String(user.id), name: user.name.trim() };
+  if (typeof user.avatarUrl === 'string' && user.avatarUrl.startsWith('/api/auth/avatar/')) result.avatarUrl = user.avatarUrl;
+  return result;
+}
+
+function authUrl(path) {
+  return (process.env.AUTH_URL || 'http://127.0.0.1:' + (process.env.AUTH_PORT || 3001)) + path;
 }
 
 export async function currentUser(request) {
@@ -13,13 +19,13 @@ export async function currentUser(request) {
   if (!request.headers.cookie) return null;
   let response;
   try {
-    response = await fetch(`${process.env.AUTH_URL || 'http://127.0.0.1:3001'}/api/auth/me`, {
+    response = await fetch(authUrl('/api/auth/me'), {
       headers: { cookie: request.headers.cookie },
       signal: AbortSignal.timeout(3000),
       redirect: 'manual'
     });
   } catch {
-    fail(503, 'Account service unavailable. Please ask Time to start or connect it.');
+    fail(503, 'Account service unavailable. Please try again.');
   }
   if (response.status === 401) return null;
   if (!response.ok) fail(503, 'Account service unavailable. Please try again.');

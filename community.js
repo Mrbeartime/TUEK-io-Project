@@ -1,38 +1,7 @@
 'use strict';
 
-window.TuekAPI = async function (path, options = {}) {
-  const response = await fetch(path, {
-    credentials: 'same-origin',
-    ...options,
-    headers: { ...(options.body ? { 'Content-Type': 'application/json' } : {}), ...options.headers },
-    body: options.body === undefined ? undefined : JSON.stringify(options.body)
-  });
-  let data;
-  try {
-    data = await response.json();
-  } catch {
-    throw new Error('The server returned an invalid response. Please try again.');
-  }
-  if (!response.ok) throw Object.assign(new Error(data.error || 'Request failed.'), { status: response.status });
-  return data;
-};
-
-window.TuekAccount = window.TuekAPI('/api/auth/me').catch(error => {
-  window.TuekAccountError = error.status === 401 ? null : error.message;
-  return null;
-});
-
 window.TuekAccount.then(user => {
   if (!user) return;
-  const navigation = document.querySelector('.account-nav');
-  if (navigation) {
-    navigation.querySelectorAll('a[href="sign-in.html"], a[href="sign-up.html"]').forEach(link => link.remove());
-    const account = document.createElement('a');
-    account.className = 'account-name';
-    account.href = 'profile.html';
-    account.textContent = user.name;
-    navigation.prepend(account);
-  }
   const prompt = document.querySelector('.ranking-cta');
   if (prompt) {
     prompt.querySelector('div > p:last-child').textContent = 'Finish a game to save your score and climb the leaderboard.';
@@ -46,7 +15,8 @@ function createCommunityMessage(message, avatar = 'avatar-chat') {
   article.className = 'message';
   const image = document.createElement('img');
   image.className = 'avatar';
-  image.src = `assets/${avatar}.svg`;
+  image.src = message.avatarUrl || `assets/${avatar}.svg`;
+  image.onerror = () => { image.src = `assets/${avatar}.svg`; };
   image.alt = '';
   const copy = document.createElement('div');
   const name = document.createElement('p');
@@ -120,6 +90,9 @@ function renderCommunityRankings(players) {
     row.innerHTML = '<span class="rank-number"></span><div class="builder"><img class="avatar" src="assets/avatar-ranking.svg" alt=""><div><h2 class="builder-name"></h2><button class="reply-toggle" type="button"></button></div></div><div class="ranking-score"><strong></strong><small></small></div><div class="cheer"><button class="like-button" type="button"></button><p class="like-count"></p></div><section class="reply-thread" aria-label="Replies" hidden><div class="thread-messages"></div><p class="community-status" role="status"></p><button type="button" class="older-comments text-action" hidden>Load older comments</button><form class="reply-form"><label class="sr-only">Write a reply</label><input name="reply" placeholder="Write a reply…" maxlength="500" required autocomplete="off"><button aria-label="Send reply">→</button></form></section>';
     row.querySelector('.rank-number').textContent = String(index + 1).padStart(2, '0');
     row.querySelector('.builder-name').textContent = player.name;
+    const builderAvatar = row.querySelector('.builder > .avatar');
+    builderAvatar.src = player.avatarUrl || 'assets/avatar-ranking.svg';
+    builderAvatar.onerror = () => { builderAvatar.src = 'assets/avatar-ranking.svg'; };
     row.querySelector('.ranking-score strong').textContent = String(player.score).padStart(3, '0');
     row.querySelector('.ranking-score small').textContent = `${player.floors} floors`;
     const state = threadState(player.id);

@@ -173,6 +173,11 @@ input[type=checkbox] {
   min-width:104px
 }
 
+.account-nav>[data-sign-out] {
+  min-width:auto;
+  padding:0 16px
+}
+
 .pill {
   display:inline-flex;
   align-items:center;

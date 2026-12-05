@@ -25,11 +25,12 @@ export function createApplication(db) {
   app.get('/api/auth/me', async (request, response) => {
     response.json(await requireUser(request));
   });
-  app.use('/api/auth', express.raw({ type: () => true, limit: '10kb' }), async (request, response, next) => {
+  app.use('/api/auth', express.raw({ type: () => true, limit: '6mb' }), async (request, response, next) => {
     try {
       const headers = { cookie: request.headers.cookie || '' };
       if (request.headers['content-type']) headers['content-type'] = request.headers['content-type'];
-      const upstream = await fetch(`${process.env.AUTH_URL || 'http://127.0.0.1:3001'}/api/auth${request.url}`, {
+      const authBase = process.env.AUTH_URL || 'http://127.0.0.1:' + (process.env.AUTH_PORT || 3001);
+      const upstream = await fetch(authBase + '/api/auth' + request.url, {
         method: request.method,
         headers,
         body: ['GET', 'HEAD'].includes(request.method) ? undefined : request.body,
@@ -43,14 +44,14 @@ export function createApplication(db) {
       if (upstream.headers.has('location')) response.set('Location', upstream.headers.get('location'));
       response.send(Buffer.from(await upstream.arrayBuffer()));
     } catch {
-      next(Object.assign(new Error('Account service unavailable. Please ask Time to start or connect it.'), { status: 503 }));
+      next(Object.assign(new Error('Account service unavailable. Please try again.'), { status: 503 }));
     }
   });
   app.use('/api', express.json({ limit: '10kb' }));
   app.use('/api', scoresRoutes(db), communityRoutes(db));
   app.use('/api', (request, response) => response.status(404).json({ error: 'API route not found.' }));
   app.use('/assets', express.static(resolve(root, 'assets'), { dotfiles: 'deny' }));
-  const files = ['index.html', 'leaderboard.html', 'sign-in.html', 'sign-up.html', 'profile.html', 'style.css', 'script.js', 'demo-data.js', 'community.js', 'game-leaderboard.js'];
+  const files = ['index.html', 'leaderboard.html', 'sign-in.html', 'sign-up.html', 'profile.html', 'style.css', 'script.js', 'account-client.js', 'demo-data.js', 'community.js', 'game-leaderboard.js'];
   app.get('/', (request, response) => response.sendFile(resolve(root, 'index.html')));
   for (const file of files) app.get(`/${file}`, (request, response) => response.sendFile(resolve(root, file)));
   app.use((request, response) => response.status(404).send('Not found.'));

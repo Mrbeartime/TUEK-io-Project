@@ -9,6 +9,27 @@ export async function setupDatabase(settings = databaseSettings()) {
   try {
     await connection.query(`CREATE DATABASE IF NOT EXISTS \`${database}\` CHARACTER SET utf8mb4 COLLATE utf8mb4_bin`);
     await connection.query(`USE \`${database}\``);
+    await connection.query([
+      'CREATE TABLE IF NOT EXISTS accounts (',
+      'id CHAR(36) CHARACTER SET ascii COLLATE ascii_bin PRIMARY KEY,',
+      'email VARCHAR(254) CHARACTER SET ascii COLLATE ascii_general_ci NOT NULL UNIQUE,',
+      'nickname VARCHAR(40) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL UNIQUE,',
+      'password_salt CHAR(32) CHARACTER SET ascii NOT NULL,',
+      'password_hash CHAR(128) CHARACTER SET ascii NOT NULL,',
+      'avatar MEDIUMBLOB NULL,',
+      'avatar_type VARCHAR(20) CHARACTER SET ascii NULL,',
+      'created BIGINT UNSIGNED NOT NULL DEFAULT 0',
+      ') ENGINE=InnoDB'
+    ].join(' '));
+    await connection.query([
+      'CREATE TABLE IF NOT EXISTS account_sessions (',
+      'token_hash CHAR(64) CHARACTER SET ascii COLLATE ascii_bin PRIMARY KEY,',
+      'user_id CHAR(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,',
+      'expires_at BIGINT UNSIGNED NOT NULL,',
+      'INDEX session_expiry (expires_at),',
+      'CONSTRAINT account_sessions_user FOREIGN KEY (user_id) REFERENCES accounts(id) ON DELETE CASCADE',
+      ') ENGINE=InnoDB'
+    ].join(' '));
     await connection.query(`CREATE TABLE IF NOT EXISTS game_runs (
       id CHAR(36) CHARACTER SET ascii COLLATE ascii_bin PRIMARY KEY,
       user_id VARCHAR(191) NOT NULL,

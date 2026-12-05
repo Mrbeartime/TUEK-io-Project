@@ -32,7 +32,11 @@ export function scoresRoutes(db) {
       )
       ORDER BY r.score DESC, r.created ASC, r.user_id ASC LIMIT 100
     `, [user?.id || '', since, since]);
-    response.json(players.map(player => ({ ...player, liked: Boolean(player.liked) })));
+    response.json(players.map(player => ({
+      ...player,
+      liked: Boolean(player.liked),
+      avatarUrl: '/api/auth/avatar/' + encodeURIComponent(player.id)
+    })));
   });
 
   router.get('/runs', async (request, response) => {

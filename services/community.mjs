@@ -39,7 +39,13 @@ export function communityRoutes(db) {
     const more = rows.length > 20;
     const comments = rows.slice(0, 20);
     const nextBefore = more ? comments[comments.length - 1].id : null;
-    response.json({ comments: comments.reverse(), nextBefore });
+    response.json({
+      comments: comments.reverse().map(comment => ({
+        ...comment,
+        avatarUrl: '/api/auth/avatar/' + encodeURIComponent(comment.userId)
+      })),
+      nextBefore
+    });
   });
 
   router.post('/leaderboard/:userId/comments', async (request, response) => {
@@ -50,12 +56,22 @@ export function communityRoutes(db) {
     const [result] = await db.execute(`
       INSERT INTO leaderboard_comments (builder_id, user_id, name, text, created) VALUES (?, ?, ?, ?, ?)
     `, [builder, user.id, user.name, message, created]);
-    response.status(201).json({ id: result.insertId, userId: user.id, name: user.name, text: message, created });
+    response.status(201).json({
+      id: result.insertId,
+      userId: user.id,
+      name: user.name,
+      avatarUrl: user.avatarUrl || '/api/auth/avatar/' + encodeURIComponent(user.id),
+      text: message,
+      created
+    });
   });
 
   router.get('/messages', async (request, response) => {
     const [messages] = await db.query('SELECT id, user_id AS userId, name, text, created FROM chat_messages ORDER BY id DESC LIMIT 50');
-    response.json(messages.reverse());
+    response.json(messages.reverse().map(message => ({
+      ...message,
+      avatarUrl: '/api/auth/avatar/' + encodeURIComponent(message.userId)
+    })));
   });
 
   return router;

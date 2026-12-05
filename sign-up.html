@@ -11,6 +11,7 @@
   <link href="style.css" rel="stylesheet"/>
   <script defer="" src="demo-data.js">
   </script>
+  <script defer src="account-client.js"></script>
   <script defer="" src="script.js">
   </script>
  </head>
@@ -76,7 +77,7 @@
         Email address
        </label>
        <div class="input-wrap">
-        <input autocomplete="email" id="email" name="email" placeholder="you@example.com" required="" type="email"/>
+        <input autocomplete="email" id="email" maxlength="254" name="email" placeholder="you@example.com" required="" type="email"/>
        </div>
       </div>
       <div class="field">
@@ -84,7 +85,7 @@
         Password
        </label>
        <div class="input-wrap">
-        <input autocomplete="new-password" id="password" minlength="8" name="password" placeholder="Create a password" required="" type="password"/>
+        <input autocomplete="new-password" id="password" maxlength="128" minlength="8" name="password" placeholder="Create a password" required="" type="password"/>
         <button aria-controls="password" aria-label="Show password" aria-pressed="false" class="password-toggle" type="button">
          ◉
         </button>
@@ -95,7 +96,7 @@
         Confirm password
        </label>
        <div class="input-wrap">
-        <input autocomplete="new-password" id="confirm-password" name="confirm-password" placeholder="Re-enter your password" required="" type="password"/>
+        <input autocomplete="new-password" id="confirm-password" maxlength="128" name="confirm-password" placeholder="Re-enter your password" required="" type="password"/>
        </div>
       </div>
       <p class="password-help" id="password-help">

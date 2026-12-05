@@ -1,24 +1,24 @@
 # TUEK.IO visual frontend
 
-Serve the repository root with `python3 -m http.server 8080`, then open http://localhost:8080. No install or build step is needed. The five HTML pages also work directly from disk. Styles, Inter fonts, and Figma avatar assets are local.
+Start the backend as described under Local startup, then open http://localhost:3000. The sign-in, sign-up, profile, chat and leaderboard APIs require the gateway. Styles, Inter fonts, and Figma avatar assets are local.
 
 ## Pages and ownership
 
 - `index.html`: game visual preview and chat. This is a static scene, not the playable game. The Pause button only demonstrates its UI state.
 - `leaderboard.html`: rankings, period filters, likes, and expandable reply forms.
-- `sign-in.html` / `sign-up.html`: validated demo forms; no authentication or account creation.
-- `profile.html`: sample profile and native Edit Profile dialog, with local nickname/avatar preview.
+- `sign-in.html` / `sign-up.html`: account creation and sign in through the gateway API.
+- `profile.html`: signed-in player profile with saved nickname, avatar and game statistics.
 - `style.css`: shared Figma styling and responsive adaptations at 1024px and 640px.
 - `demo-data.js`: illustrative fixtures, including a separate weekly ranking dataset.
-- `script.js`: local UI behavior and named integration handlers.
+- `account-client.js` and `script.js`: account API calls and page interactions.
 
-No API calls, cookies, localStorage, account persistence, or real-time services are included. Chat messages, likes, replies, and profile edits only exist in the current page's memory and reset on navigation/reload. “Online” counts and profile statistics are sample copy. The terms checkbox reproduces the supplied design; the backend/product team must provide actual terms before launch.
+Account records, password hashes, sessions, profile edits, and avatars are stored by the account service in MySQL. The gateway forwards browser requests to that service and relays the session cookie. Profile nickname changes are reflected in saved scores, comments, and chat history. The terms checkbox reproduces the supplied design; the project team must provide actual terms before launch.
 
 ## Backend connection points
 
-Replace `handleAuthSubmit`, `handleChatSubmit`, `handleReplySubmit`, and `handleProfileSubmit` with the team's API integration. Replace fixture loading in `renderRankings`, the like-button handler, and profile markup with server data. Keep DOM text insertion through `textContent` for user-provided content. Authentication and authorization belong to the server; never trust demo usernames or scores as identity. No endpoint contract is imposed by this frontend.
+`account-client.js` provides the same-origin API helper and loads the signed-in account. Authentication and authorization belong to the server; never trust a browser-supplied user ID as identity. Keep DOM text insertion through `textContent` for user-provided content.
 
-`handleAvatarPreview` only validates a local PNG/JPEG/WebP up to 5 MB for demonstration. Implement upload and server validation separately. The Remember me checkbox is presentation only.
+Avatar uploads accept PNG/JPEG/WebP files up to 5 MB; the server checks their file signatures and stores the image with the account. Remember me selects a longer session cookie lifetime.
 
 For the real game, replace `.game-card` with the team's chosen integration and follow `GameTuek.io/INTEGRATION.md`. The existing game directory is unchanged. Its scoring differs from the Figma fixtures, so decide score presentation together when connecting it. Do not treat fixture floor counts as the game's score contract.
 
@@ -30,6 +30,6 @@ Mobile layouts use a Menu button, single-column authentication and profile layou
 
 Inter is distributed under the SIL Open Font License; see `assets/Inter-LICENSE.txt`. Avatar SVGs were downloaded from the supplied Figma design and retain their original intrinsic dimensions.
 
-## Verification
+## Local startup
 
-Checked in Chrome at 1440, 1024, 768, 390, and 320px widths for every page: no horizontal document overflow, missing images, or browser console errors. Reviewed desktop, tablet, phone, and dialog screenshots against the supplied design. Exercised mobile Menu/Escape, password visibility and confirmation validation, demo form submission, ranking filters, likes, reply expansion/submission, chat text insertion, profile editing, avatar preview/save, long nicknames, and dialog keyboard focus/close behavior. All local links, input labels, unique IDs, and SVG files were checked. No files inside `GameTuek.io` were changed.
+Start MySQL, install the root dependencies, run `npm run db:setup`, then run `npm start`. The gateway serves the site on port 3000 and the account service listens on port 3001. Open the site through `http://localhost:3000` so the browser session cookie and API share an origin. Configure database access with `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, and `DB_NAME`.

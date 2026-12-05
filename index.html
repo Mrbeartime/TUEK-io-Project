@@ -11,8 +11,11 @@
   <link href="style.css" rel="stylesheet"/>
   <script defer="" src="demo-data.js">
   </script>
+  <script defer="" src="assets/game/engine.js">
+  </script>
   <script defer="" src="script.js">
   </script>
+ <script defer src="game-leaderboard.js"></script>
  </head>
  <body class="page-game">
   <a class="skip-link" href="#main">
@@ -67,7 +70,7 @@
      ●  24 builders online
     </p>
    </div>
-   <section aria-label="Tower stacking game visual preview" class="game-card">
+   <section aria-label="Tower stacking game" class="game-card">
     <div class="play-area">
      <span class="game-logo">
       TUEK.IO
@@ -83,24 +86,7 @@
        High score: 019
       </p>
      </div>
-     <div aria-hidden="true" class="scenery">
-      <div class="crane-cable">
-      </div>
-      <div class="crane-grip">
-      </div>
-      <div class="crane-left">
-      </div>
-      <div class="crane-right">
-      </div>
-      <div class="suspended-block">
-      </div>
-      <div class="floor floor-green">
-      </div>
-      <div class="floor floor-yellow">
-      </div>
-      <div class="floor floor-orange">
-      </div>
-     </div>
+     <div id="game-host" aria-label="Tower stacking game"></div>
      <span class="drop-hint">
       Click anywhere to drop
      </span>
@@ -150,3 +136,4 @@
   </footer>
  </body>
 </html>
+

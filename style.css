@@ -1758,3 +1758,5 @@ dialog::backdrop {
     }
   }
 }
+
+#game-host{position:absolute;inset:0;touch-action:none}#game-host canvas{display:block}.scoreboard,.game-logo,.drop-hint,.floor-count{z-index:2;pointer-events:none}.scoreboard,.game-logo,.drop-hint,.floor-count{color:#f4f4f4}#game-result{position:absolute;inset:0;z-index:3;background:#101820e8;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:20px;color:white;text-align:center;padding:24px}#game-result div{display:flex;gap:16px;align-items:center;flex-wrap:wrap;justify-content:center}#game-result button{border:0;border-radius:24px;padding:12px 22px;background:#ff974a;color:#111;cursor:pointer}#game-result a{color:white}#app-status{color:#ffbc86;padding:8px 0}#ranking-list:empty{min-height:100px}

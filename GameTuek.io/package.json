@@ -7,7 +7,8 @@
     "dev": "node server.mjs --dev",
     "build": "tsc --noEmit && vite build",
     "preview": "node server.mjs",
-    "start": "node server.mjs"
+    "start": "node server.mjs",
+    "build:embed": "tsc --noEmit && vite build --config vite.embed.config.ts"
   },
   "dependencies": {
     "phaser": "^3.90.0",

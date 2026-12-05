@@ -1,0 +1,6 @@
+node_modules/
+GameTuek.io/dist/
+assets/game/
+data/
+.env
+tmp/

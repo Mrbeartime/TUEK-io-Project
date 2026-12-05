@@ -1,0 +1,17 @@
+'use strict';
+let user=null,game=null,ended=false,finished=null,paused=false;
+const $=selector=>document.querySelector(selector);
+async function api(path,body){const response=await fetch(path,{credentials:'same-origin',...(body===undefined ? {} : {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})}); const data=await response.json();if(!response.ok)throw Object.assign(new Error(data.error || 'Request failed'),{status:response.status});return data;}
+function status(message){let element=$('#app-status');if(!element){element=document.createElement('p');element.id='app-status';element.setAttribute('role','status');$('main').prepend(element);}element.textContent=message;}
+async function loadRankings(period='all'){try{const players=await api('/api/leaderboard?period='+period);window.TuekRankings=players.map(player=>({...player,likes:0,liked:false,replies:[]}));renderRankings();if(!players.length){$('#ranking-list').textContent='ยังไม่มีคะแนน';}$('#ranking-status').textContent='';}catch(error){status(error.message);}}
+window.TuekLoadRankings=loadRankings;
+async function saveFinished(){if(!finished)return;const result=finished;const output=$('#result-status');if(!user){output.textContent='เข้าสู่ระบบเพื่อบันทึกคะแนน';return;}output.textContent='กำลังบันทึกคะแนน…';try{await api('/api/runs',result);output.textContent='บันทึกคะแนนขึ้น leaderboard แล้ว';const stats=await api('/api/runs');$('.scoreboard p').textContent='High score: '+(stats.best||0);$('#save-score').hidden=true;}catch(error){output.textContent=error.message;}}
+function startGame(){
+ const host=$('#game-host');if(!host || !window.TuekCreateGame)return;game?.destroy(true);ended=false;finished=null;paused=false;$('#game-result')?.remove();
+ const pause=$('#pause-preview');pause.textContent='Ⅱ Pause';pause.setAttribute('aria-pressed','false');
+ game=window.TuekCreateGame(host,(points,floors)=>{$('.scoreboard strong').textContent=String(points).padStart(3,'0');$('.floor-count').textContent=`${floors} FLOORS`;},result=>{ended=true;finished={...result,id:crypto.randomUUID()};const overlay=document.createElement('div');overlay.id='game-result';overlay.innerHTML='<h2>One more try?</h2><strong></strong><p id="result-status" role="status"></p><div><button id="play-again" type="button">Play again</button><button id="save-score" type="button">Save score</button><a href="leaderboard.html">Leaderboard →</a></div>';
+ overlay.querySelector('strong').textContent=`${result.score} points · ${result.floors} floors`;$('.play-area').append(overlay);$('#play-again').onclick=startGame;$('#save-score').onclick=()=>{if(!user){location.href='sign-in.html';return;}void saveFinished();};void saveFinished();});
+}
+$('#pause-preview')?.addEventListener('click',()=>{if(!game || ended)return;paused=!paused;game.scene.scenes.forEach(scene=>paused?scene.scene.pause():scene.scene.resume());$('#pause-preview').textContent=paused?'▷ Resume':'Ⅱ Pause';$('#pause-preview').setAttribute('aria-pressed',String(paused));});
+async function initGameLeaderboard(){try{user=await api('/api/auth/me');}catch{}if($('#ranking-list'))await loadRankings();if($('#game-host')){if(user){try{const stats=await api('/api/runs');$('.scoreboard p').textContent='High score: '+(stats.best||0);}catch{}}else $('.scoreboard p').textContent='Sign in to save scores';startGame();}}
+initGameLeaderboard().catch(error=>status(error.message));

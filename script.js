@@ -46,24 +46,16 @@ function handleChatSubmit(event) {
   chatMessages.append(createMessage({ name: profile.name, text, time: 'just now' }));
   input.value = ''; chatMessages.scrollTop = chatMessages.scrollHeight; input.focus();
 }
-const pause = document.querySelector('#pause-preview');
-if (pause) pause.addEventListener('click', () => {
-  const pressed = pause.getAttribute('aria-pressed') !== 'true';
-  pause.setAttribute('aria-pressed', String(pressed));
-  pause.textContent = pressed ? '▷  Resume' : 'Ⅱ  Pause';
-  document.querySelector('#game-status').textContent = 'Visual demo only. The playable game will be connected separately.';
-});
-
 let rankingPeriod = 'all';
 const expandedPlayers = new Set(['userTime']);
 const rankingList = document.querySelector('#ranking-list');
 function renderRankings() {
   rankingList.replaceChildren();
-  const entries = rankingPeriod === 'all' ? demo.rankings : demo.weeklyRankings.map(week => ({ ...demo.rankings.find(player => player.id === week.id), score: week.score }));
+  const entries = window.TuekRankings || [];
   entries.forEach((player, index) => {
     const row = document.createElement('article'); row.className = 'ranking-row';
     // Only numeric fixture values enter this template; user text is assigned with textContent below.
-    row.innerHTML = `<span class="rank-number">${String(index + 1).padStart(2, '0')}</span><div class="builder"><img class="avatar" src="assets/avatar-ranking.svg" alt=""><div><h2 class="builder-name"></h2><button class="reply-toggle" type="button" aria-controls="thread-${player.id}"></button></div></div><div class="ranking-score"><strong>${String(player.score).padStart(3, '0')}</strong><small>${player.score} floors</small></div><div class="cheer"><button class="like-button" type="button"></button><p class="like-count"></p></div><section class="reply-thread" id="thread-${player.id}" aria-label="Replies"></section>`;
+    row.innerHTML = `<span class="rank-number">${String(index + 1).padStart(2, '0')}</span><div class="builder"><img class="avatar" src="assets/avatar-ranking.svg" alt=""><div><h2 class="builder-name"></h2><button class="reply-toggle" type="button" aria-controls="thread-${player.id}"></button></div></div><div class="ranking-score"><strong>${String(player.score).padStart(3, '0')}</strong><small>${player.score} points</small></div><div class="cheer"><button class="like-button" type="button"></button><p class="like-count"></p></div><section class="reply-thread" id="thread-${player.id}" aria-label="Replies"></section>`;
     row.querySelector('.builder-name').textContent = player.name;
     const replyToggle = row.querySelector('.reply-toggle');
     const thread = row.querySelector('.reply-thread');
@@ -87,7 +79,7 @@ function renderRankings() {
     };
     updateLike();
     likeButton.addEventListener('click', () => {
-      const canonical = demo.rankings.find(entry => entry.id === player.id);
+      const canonical = player;
       canonical.liked = !canonical.liked; canonical.likes += canonical.liked ? 1 : -1;
       Object.assign(player, { liked: canonical.liked, likes: canonical.likes }); updateLike();
     });
@@ -113,7 +105,7 @@ if (rankingList) {
   document.querySelectorAll('[data-period]').forEach(button => button.addEventListener('click', () => {
     rankingPeriod = button.dataset.period;
     document.querySelectorAll('[data-period]').forEach(tab => tab.setAttribute('aria-pressed', String(tab === button)));
-    renderRankings(); document.querySelector('#ranking-status').textContent = `${button.textContent} demo rankings shown.`;
+    window.TuekLoadRankings?.(rankingPeriod);
   }));
 }
 

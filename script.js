@@ -1,6 +1,4 @@
 'use strict';
-// This file deliberately makes no network requests and persists no user data.
-const demo = window.TuekDemoData;
 const profile = { name: 'user1', avatarUrl: null };
 const menuToggle = document.querySelector('.menu-toggle');
 const navigation = document.querySelector('#site-nav');
@@ -19,95 +17,6 @@ document.addEventListener('keydown', event => {
   }
 });
 matchMedia('(min-width: 640px)').addEventListener('change', closeMenu);
-
-function createMessage(message, avatar = 'avatar-chat') {
-  const element = document.createElement('article');
-  element.className = 'message';
-  const image = document.createElement('img');
-  image.className = 'avatar'; image.src = `assets/${avatar}.svg`; image.alt = '';
-  const copy = document.createElement('div');
-  const name = document.createElement('p'); name.className = 'message-name'; name.textContent = message.name;
-  const text = document.createElement('p'); text.className = 'message-text'; text.textContent = message.text;
-  const time = document.createElement('time'); time.textContent = message.time;
-  copy.append(name, text); element.append(image, copy, time);
-  return element;
-}
-const chatMessages = document.querySelector('#chat-messages');
-if (chatMessages) {
-  demo.messages.forEach(message => chatMessages.append(createMessage(message)));
-  document.querySelector('#chat-form').addEventListener('submit', handleChatSubmit);
-}
-function handleChatSubmit(event) {
-  event.preventDefault();
-  const input = event.currentTarget.elements.message;
-  const text = input.value.trim();
-  if (!text) { input.value = ''; input.reportValidity(); return; }
-  // Backend handoff: send text and use the authenticated server identity.
-  chatMessages.append(createMessage({ name: profile.name, text, time: 'just now' }));
-  input.value = ''; chatMessages.scrollTop = chatMessages.scrollHeight; input.focus();
-}
-let rankingPeriod = 'all';
-const expandedPlayers = new Set(['userTime']);
-const rankingList = document.querySelector('#ranking-list');
-function renderRankings() {
-  rankingList.replaceChildren();
-  const entries = window.TuekRankings || [];
-  entries.forEach((player, index) => {
-    const row = document.createElement('article'); row.className = 'ranking-row';
-    // Only numeric fixture values enter this template; user text is assigned with textContent below.
-    row.innerHTML = `<span class="rank-number">${String(index + 1).padStart(2, '0')}</span><div class="builder"><img class="avatar" src="assets/avatar-ranking.svg" alt=""><div><h2 class="builder-name"></h2><button class="reply-toggle" type="button" aria-controls="thread-${player.id}"></button></div></div><div class="ranking-score"><strong>${String(player.score).padStart(3, '0')}</strong><small>${player.score} points</small></div><div class="cheer"><button class="like-button" type="button"></button><p class="like-count"></p></div><section class="reply-thread" id="thread-${player.id}" aria-label="Replies"></section>`;
-    row.querySelector('.builder-name').textContent = player.name;
-    const replyToggle = row.querySelector('.reply-toggle');
-    const thread = row.querySelector('.reply-thread');
-    const updateReplyToggle = () => {
-      const expanded = expandedPlayers.has(player.id);
-      replyToggle.setAttribute('aria-expanded', String(expanded));
-      replyToggle.textContent = expanded ? `⌃  Hide replies${player.replies.length ? ` · ${player.replies.length}` : ''}` : `⌄  Reply${player.replies.length ? ` · ${player.replies.length}` : ''}`;
-      thread.hidden = !expanded;
-    };
-    updateReplyToggle();
-    replyToggle.addEventListener('click', () => {
-      if (expandedPlayers.has(player.id)) expandedPlayers.delete(player.id); else expandedPlayers.add(player.id);
-      updateReplyToggle();
-    });
-    const likeButton = row.querySelector('.like-button');
-    const updateLike = () => {
-      likeButton.setAttribute('aria-pressed', String(player.liked));
-      likeButton.setAttribute('aria-label', `${player.liked ? 'Unlike' : 'Like'} ${player.name}`);
-      likeButton.textContent = player.liked ? '♥' : '♡';
-      row.querySelector('.like-count').textContent = `${player.likes} likes`;
-    };
-    updateLike();
-    likeButton.addEventListener('click', () => {
-      const canonical = player;
-      canonical.liked = !canonical.liked; canonical.likes += canonical.liked ? 1 : -1;
-      Object.assign(player, { liked: canonical.liked, likes: canonical.likes }); updateLike();
-    });
-    const messages = document.createElement('div');
-    player.replies.forEach(reply => messages.append(createMessage(reply, 'avatar-ranking')));
-    const form = document.createElement('form'); form.className = 'reply-form';
-    form.innerHTML = `<label class="sr-only" for="reply-${player.id}">Write a reply</label><input id="reply-${player.id}" name="reply" placeholder="Write a reply…" maxlength="500" required autocomplete="off"><button aria-label="Send reply">→</button>`;
-    form.addEventListener('submit', event => handleReplySubmit(event, player, messages, updateReplyToggle));
-    thread.append(messages, form); rankingList.append(row);
-  });
-}
-function handleReplySubmit(event, player, messages, updateToggle) {
-  event.preventDefault(); const input = event.currentTarget.elements.reply;
-  const text = input.value.trim();
-  if (!text) { input.value = ''; input.reportValidity(); return; }
-  const reply = { name: profile.name, text, time: 'just now' };
-  player.replies.push(reply); messages.append(createMessage(reply, 'avatar-ranking'));
-  input.value = ''; updateToggle(); input.focus();
-  document.querySelector('#ranking-status').textContent = 'Reply added to this local demo.';
-}
-if (rankingList) {
-  renderRankings();
-  document.querySelectorAll('[data-period]').forEach(button => button.addEventListener('click', () => {
-    rankingPeriod = button.dataset.period;
-    document.querySelectorAll('[data-period]').forEach(tab => tab.setAttribute('aria-pressed', String(tab === button)));
-    window.TuekLoadRankings?.(rankingPeriod);
-  }));
-}
 
 document.querySelectorAll('.password-toggle').forEach(button => button.addEventListener('click', () => {
   const input = document.getElementById(button.getAttribute('aria-controls'));
@@ -132,7 +41,6 @@ function handleAuthSubmit(event) {
   status.textContent = event.currentTarget.dataset.mode === 'signup'
     ? 'Demo only: your form is valid. No account has been created or information sent.'
     : 'Demo only: your form is valid. No sign-in request has been sent.';
-  // Backend handoff: replace this handler with the team's authentication flow.
   event.currentTarget.querySelectorAll('input[type="password"], input[autocomplete="new-password"], input[autocomplete="current-password"]').forEach(input => { input.value = ''; });
 }
 

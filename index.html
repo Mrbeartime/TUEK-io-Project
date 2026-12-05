@@ -9,13 +9,13 @@
   </title>
   <link href="assets/nav-game.svg" rel="icon" type="image/svg+xml"/>
   <link href="style.css" rel="stylesheet"/>
-  <script defer="" src="demo-data.js">
-  </script>
   <script defer="" src="assets/game/engine.js">
   </script>
   <script defer="" src="script.js">
   </script>
- <script defer src="game-leaderboard.js"></script>
+  <script defer src="/socket.io/socket.io.js"></script>
+  <script defer src="community.js"></script>
+  <script defer src="game-leaderboard.js"></script>
  </head>
  <body class="page-game">
   <a class="skip-link" href="#main">
@@ -66,8 +66,8 @@
       One more floor.
      </h1>
     </div>
-    <p class="online">
-     ●  24 builders online
+    <p class="online" data-online-builders>
+     Connecting…
     </p>
    </div>
    <section aria-label="Tower stacking game" class="game-card">
@@ -80,10 +80,10 @@
        SCORE
       </span>
       <strong>
-       003
+       000
       </strong>
       <p>
-       High score: 019
+       Loading high score…
       </p>
      </div>
      <div id="game-host" aria-label="Tower stacking game"></div>
@@ -91,7 +91,7 @@
       Click anywhere to drop
      </span>
      <span class="floor-count">
-      03 FLOORS
+      0 FLOORS
      </span>
     </div>
     <div class="game-toolbar">
@@ -111,12 +111,13 @@
      <h2 id="chat-title">
       Live chat
      </h2>
-     <span class="online">
-      ●  24 online
+     <span class="online" data-chat-connection>
+      Connecting…
      </span>
     </div>
     <div aria-label="Chat messages" aria-live="polite" class="chat-messages" id="chat-messages" role="log">
     </div>
+    <p class="community-status" id="chat-status" role="status"></p>
     <form class="chat-composer" id="chat-form">
      <img alt="" class="avatar" src="assets/avatar-chat.svg"/>
      <label class="sr-only" for="chat-message">

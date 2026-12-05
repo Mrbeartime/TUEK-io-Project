@@ -1,1 +1,27 @@
-{"name":"tuek-platform","private":true,"type":"module","scripts":{"start":"node services/start.mjs","build":"npm --prefix GameTuek.io run build:embed","test":"node --test tests/*.test.mjs"},"engines":{"node":">=24"}}
+{
+  "name": "tuek-platform",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env services/start.mjs",
+    "build": "npm --prefix GameTuek.io run build:embed",
+    "test": "node --env-file-if-exists=.env --test tests/*.test.mjs",
+    "db:setup": "node --env-file-if-exists=.env services/setup.mjs"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "mysql2": "^3.26.1",
+    "socket.io": "^4.8.4"
+  },
+  "devDependencies": {
+    "socket.io-client": "^4.8.4"
+  },
+  "overrides": {
+    "engine.io-client": {
+      "ws": "^8.23.0"
+    }
+  }
+}

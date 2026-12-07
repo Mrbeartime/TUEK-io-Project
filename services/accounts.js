@@ -1,4 +1,4 @@
-import { fail } from './common.mjs';
+import { fail } from './common.js';
 
 function account(user) {
   if (!user || !['string', 'number'].includes(typeof user.id) || !String(user.id).trim() || String(user.id).length > 191 || typeof user.name !== 'string' || !user.name.trim() || user.name.length > 191) {

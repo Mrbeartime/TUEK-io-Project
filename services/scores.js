@@ -1,6 +1,6 @@
 import { Router } from 'express';
-import { requireUser, publicViewer } from './accounts.mjs';
-import { fail, uuid } from './common.mjs';
+import { requireUser, publicViewer } from './accounts.js';
+import { fail, uuid } from './common.js';
 
 export function weekStart(now = new Date()) {
   const start = new Date(now);

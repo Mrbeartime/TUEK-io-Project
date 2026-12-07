@@ -1,6 +1,6 @@
 import mysql from 'mysql2/promise';
 import { pathToFileURL } from 'node:url';
-import { databaseSettings } from './database.mjs';
+import { databaseSettings } from './database.js';
 
 export async function setupDatabase(settings = databaseSettings()) {
   const { database, ...connectionSettings } = settings;

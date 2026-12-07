@@ -3,10 +3,10 @@ import { test } from 'node:test';
 import { randomUUID } from 'node:crypto';
 import { createServer } from 'node:http';
 import { io as client } from 'socket.io-client';
-import { createDatabase, databaseSettings } from '../services/database.mjs';
-import { setupDatabase } from '../services/setup.mjs';
-import { createApplication } from '../services/app.mjs';
-import { createAuthApplication } from '../services/auth-service.mjs';
+import { createDatabase, databaseSettings } from '../services/database.js';
+import { setupDatabase } from '../services/setup.js';
+import { createApplication } from '../services/app.js';
+import { createAuthApplication } from '../services/auth-service.js';
 test('real account sessions integrate with scores and community', async () => {
   const settings={...databaseSettings(),database:'tuek_auth_test_'+randomUUID().replaceAll('-','')};
   await setupDatabase(settings);

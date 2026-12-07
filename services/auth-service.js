@@ -1,7 +1,7 @@
 import express from 'express';
 import { createHash, randomBytes, scrypt as scryptCallback, timingSafeEqual } from 'node:crypto';
 import { promisify } from 'node:util';
-import { errorResponse, fail, text } from './common.mjs';
+import { errorResponse, fail, text } from './common.js';
 
 const scrypt = promisify(scryptCallback);
 const SESSION_COOKIE = 'tuek_session';

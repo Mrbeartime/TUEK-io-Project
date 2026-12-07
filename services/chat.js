@@ -1,5 +1,5 @@
-import { requireUser } from './accounts.mjs';
-import { errorResponse, fail, text, uuid } from './common.mjs';
+import { requireUser } from './accounts.js';
+import { errorResponse, fail, text, uuid } from './common.js';
 
 export function connectChat(io, db) {
   function publishCount() {

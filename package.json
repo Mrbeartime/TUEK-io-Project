@@ -3,10 +3,10 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "start": "node --env-file-if-exists=.env services/start.mjs",
+    "start": "node --env-file-if-exists=.env services/start.js",
     "build": "npm --prefix GameTuek.io run build:embed",
     "test": "node --env-file-if-exists=.env --test tests/*.test.mjs",
-    "db:setup": "node --env-file-if-exists=.env services/setup.mjs"
+    "db:setup": "node --env-file-if-exists=.env services/setup.js"
   },
   "engines": {
     "node": ">=24"

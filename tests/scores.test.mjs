@@ -4,10 +4,10 @@ import http from 'node:http';
 import { randomUUID } from 'node:crypto';
 import mysql from 'mysql2/promise';
 import { io as connect } from 'socket.io-client';
-import { createDatabase, databaseSettings } from '../services/database.mjs';
-import { setupDatabase } from '../services/setup.mjs';
-import { createApplication } from '../services/app.mjs';
-import { weekStart } from '../services/scores.mjs';
+import { createDatabase, databaseSettings } from '../services/database.js';
+import { setupDatabase } from '../services/setup.js';
+import { createApplication } from '../services/app.js';
+import { weekStart } from '../services/scores.js';
 
 async function listen(server) {
   await new Promise((resolve, reject) => {

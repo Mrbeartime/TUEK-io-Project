@@ -1,7 +1,7 @@
-import { createDatabase } from './database.mjs';
-import { createApplication } from './app.mjs';
+import { createDatabase } from './database.js';
+import { createApplication } from './app.js';
 import { createServer } from 'node:http';
-import { createAuthApplication } from './auth-service.mjs';
+import { createAuthApplication } from './auth-service.js';
 
 const db = createDatabase();
 const { server, io } = createApplication(db);

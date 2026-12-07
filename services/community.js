@@ -1,6 +1,6 @@
 import { Router } from 'express';
-import { requireUser } from './accounts.mjs';
-import { fail, text } from './common.mjs';
+import { requireUser } from './accounts.js';
+import { fail, text } from './common.js';
 
 async function requireBuilder(db, value) {
   const id = text(value, 191);

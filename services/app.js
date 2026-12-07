@@ -3,11 +3,11 @@ import { createServer } from 'node:http';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Server } from 'socket.io';
-import { requireUser } from './accounts.mjs';
-import { sameOrigin, errorResponse } from './common.mjs';
-import { scoresRoutes } from './scores.mjs';
-import { communityRoutes } from './community.mjs';
-import { connectChat } from './chat.mjs';
+import { requireUser } from './accounts.js';
+import { sameOrigin, errorResponse } from './common.js';
+import { scoresRoutes } from './scores.js';
+import { communityRoutes } from './community.js';
+import { connectChat } from './chat.js';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 

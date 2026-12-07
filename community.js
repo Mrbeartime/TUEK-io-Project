@@ -247,8 +247,8 @@ if (typeof window.io === 'function') {
     void syncChat();
   });
   chatSocket.on('chat:online', ({ count }) => {
-    document.querySelectorAll('[data-online-builders]').forEach(element => { element.textContent = `●  ${count} connected`; });
-    document.querySelectorAll('[data-chat-connection]').forEach(element => { element.textContent = `●  ${count} online`; });
+    document.querySelectorAll('[data-online-builders]').forEach(element => { element.textContent = `●  ${count} players online`; });
+    document.querySelectorAll('[data-chat-connection]').forEach(element => { element.textContent = `●  ${count} players online`; });
   });
   function showDisconnected() {
     document.querySelectorAll('[data-online-builders], [data-chat-connection]').forEach(element => { element.textContent = 'Reconnecting…'; });

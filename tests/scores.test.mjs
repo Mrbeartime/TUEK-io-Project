@@ -159,7 +159,7 @@ test('MySQL scores and community integration', async t => {
       const bConnected = event(b, 'connect');
       b.connect();
       await bConnected;
-      assert.equal((await count).count, 2);
+      assert.equal((await count).count, 1);
       const fromA = event(a, 'chat:message');
       const fromB = event(b, 'chat:message');
       const payload = { id: randomUUID(), text: 'Hello from A' };

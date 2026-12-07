@@ -1,14 +1,45 @@
-import { requireUser } from './accounts.js';
+import { currentUser, requireUser } from './accounts.js';
 import { errorResponse, fail, text, uuid } from './common.js';
 
 export function connectChat(io, db) {
+  const onlineUsers = new Map();
+  let refreshing = false;
+
   function publishCount() {
-    io.emit('chat:online', { count: io.of('/').sockets.size });
+    io.emit('chat:online', { count: new Set(onlineUsers.values()).size });
   }
 
+  async function updateIdentity(socket) {
+    let user = null;
+    try {
+      user = await currentUser(socket.request);
+    } catch {}
+    if (!socket.connected) return;
+    if (user) onlineUsers.set(socket.id, user.id);
+    else onlineUsers.delete(socket.id);
+  }
+
+  async function refreshPresence() {
+    if (refreshing) return;
+    refreshing = true;
+    try {
+      await Promise.all([...io.of('/').sockets.values()].map(updateIdentity));
+      publishCount();
+    } finally {
+      refreshing = false;
+    }
+  }
+
+  const presenceTimer = setInterval(refreshPresence, 10000);
+  presenceTimer.unref();
+  io.httpServer.once('close', () => clearInterval(presenceTimer));
+
   io.on('connection', socket => {
-    publishCount();
-    socket.on('disconnect', publishCount);
+    void updateIdentity(socket).then(publishCount);
+    socket.on('disconnect', () => {
+      onlineUsers.delete(socket.id);
+      publishCount();
+    });
     socket.on('chat:send', async (payload, acknowledge) => {
       if (typeof acknowledge !== 'function') return;
       try {
